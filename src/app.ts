@@ -1,9 +1,10 @@
 import express, { Application } from "express";
+import greetingsRoutes from "./routes/greetings.route";
 
 const app:Application = express();
 
 app.use(express.json());
-
+app.use("/greetings", greetingsRoutes)
 app.get("/", (req, res) => {
   res.send("Hello World");
 });
